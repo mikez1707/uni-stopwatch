@@ -3,6 +3,7 @@ import sqlite3
 from datetime import date
 import StopwatchMenu
 from StopwatchDBExporter import *
+from stopwatchConfig import *
 
 """
 Ideen:
@@ -64,6 +65,8 @@ class Stopwatch:
         self.all_stop()         #alle anderen Uhren stoppen, dar nur eine auf einmal laufen darf
         self.running = True
         self.label.config(bg="#072D00")
+        if StopwatchMenu.db_updated:
+            print("hi")
         self.update_stopwatch()
         
         general_settings.reset_button.config(bg="black")
@@ -181,7 +184,7 @@ DB_ENABLE = True
 
 # Hauptfenster
 root = tk.Tk()
-root.title("STUNDE: Super Tolle Uni-Nutzungs-Decodier-Einheit")
+root.title("STUNDE: Super Tolle Uni-Nutzungs-Daten-Einheit")
 root.geometry("470x470")
 root.configure(bg = BGCOLOR)
 
@@ -193,7 +196,16 @@ title.pack(pady=10)
 
 # 6 stopwatches erstellen
 stopwatches = []
-subject_names = ["General", "ADS", "LA", "BKS", "DBS", "Propra"]
+
+subject_names = ["1", "2", "3", "4", "5", "6"]
+
+'''
+with open("stopwatchConfig.json", "r") as f:
+    data = json.load(f)
+    subject_names = data["courses"]
+'''
+subject_names = ["General", "Ana", "NPVP", "GTI", "RA", "Español"]
+
 for i in range(len(subject_names)):
     stopwatch = Stopwatch(root, subject_names[i])
     stopwatches.append(stopwatch)
@@ -220,11 +232,6 @@ if dbselect_obj.check_if_table("Arbeitszeit"):
             stopwatches[i].minutes = int(total[1])
             stopwatches[i].seconds = int(total[2])
             stopwatches[i].update_screen()
-
-
-
-
-
 
 
 

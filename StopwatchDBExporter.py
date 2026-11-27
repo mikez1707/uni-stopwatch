@@ -1,9 +1,10 @@
 
 import sqlite3
 import datetime as dt
+from stopwatchConfig import *
 
 
-NUMBER_OF_STOPWATCHES = 6 #including general and total
+NUMBER_OF_STOPWATCHES = len(courses) + 1  #including general and total (general is part of courses)
 
 
 def overflowHelper(time, db_data, operation):
@@ -56,21 +57,25 @@ class DBExport():
     def __init__(self):
         self.dbExportToggle = True # called by Menu.py
 
+        #self.subject_names = ["1", "2", "3", "4", "5", "6"]
+        self.subject_names = courses
+
+
 
     def db_write(self, current_data):
         self.db = sqlite3.connect("arbeitszeit.db")
         self.cursor = self.db.cursor()
 
-        self.cursor.execute("""
+        self.cursor.execute(f"""
         CREATE TABLE IF NOT EXISTS Arbeitszeit (
             Date TEXT PRIMARY KEY,
             Total TEXT,
-            General TEXT,
-            ADS TEXT,
-            LA TEXT,
-            BKS TEXT,
-            DBS TEXT,
-            Propra TEXT
+            {self.subject_names[0]} TEXT,
+            {self.subject_names[1]} TEXT,
+            {self.subject_names[2]} TEXT,
+            {self.subject_names[3]} TEXT,
+            {self.subject_names[4]} TEXT,
+            {self.subject_names[5]} TEXT
         );
         """)
 

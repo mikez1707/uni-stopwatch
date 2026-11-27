@@ -1,8 +1,10 @@
 import tkinter as tk  
 import datetime
 from StopwatchDBExporter import *
+from stopwatchConfig import *
 
 #global var
+
 
 
 
@@ -20,6 +22,7 @@ def validateTime(timeText):
         return False
     
 
+db_updated = False
     
 
 
@@ -34,8 +37,18 @@ class MenuWindow():
         self.dateIn = False #date input in menu window
         self.moduleIn = False
         self.timeIn = False
-        self.moduleList = ["General", "ADS", "LA", "Propra", "BKS", "DBS"]
-        self.feedbackliste = ["Date", "Total", "General", "ADS", "LA", "BKS", "DBS", "Propra"]
+        
+        self.moduleList = ["General", "Ana", "NPVP", "GTI", "RA", "Español"]
+        '''
+        try:
+            with open("stopwatchConfig.json", "r") as file:
+                geladene_data = json.load(file)
+                self.moduleList = geladene_data["courses"]
+        except:
+            self.moduleList = ["config.json err"*6]
+        '''
+            
+        self.feedbackliste = ["Date", "Total"] + self.moduleList
 
         placementX = [10, 10, 140]
         placementY = [10, 40, 70, 100, 130, 160, 190]
@@ -44,6 +57,11 @@ class MenuWindow():
             temp_var = tk.Button(rootMenu, text=self.menuButtonTextList[i], command=self.menuButtonFunctionList[i], justify="left")
             temp_var.place(x=10, y=10+190+30*i)
             self.menuButtonList.append(temp_var)
+
+        #Add 01:30:00 Button:
+        for i in range(len(courses)):
+            temp_var = tk.Button(rootMenu, text = "Add 01:30:00 to " + courses[i], command = lambda: self.add_013000(courses[i]))
+            temp_var.place(x=600, y=10+190+30*i)
 
         #global labelConnectionEnable
         self.labelConnectionEnable = tk.Label(rootMenu, bg="green", text="enabled")
@@ -103,6 +121,7 @@ class MenuWindow():
             self.dateIn = False
             self.moduleIn = False
             self.timeIn = False
+            db_updated = True # Set flag for updating UI and temp_data in main
         else:
             self.feedbackSuccess.config(text = f"-")
 
@@ -145,6 +164,9 @@ class MenuWindow():
         else:
             self.labelConnectionEnable.config(bg="green", text="enabled")
             dbexport_obj.dbExportToggle = True
+
+    def add_013000(self, course: str):
+        dbexport_obj.db_edit(datetime.date.today(), course, "01:30:00", "add")
 
 def menuWindow():
     rootMenu = tk.Tk()  
