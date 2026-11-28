@@ -134,7 +134,7 @@ class Stopwatch:
         
         current_data[1] = "NULL" #total_time_calc(tuple(current_data))
         dbexport_obj.db_write(tuple(current_data))
-            
+    
 
 
 

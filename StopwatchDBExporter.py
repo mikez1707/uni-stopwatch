@@ -61,7 +61,6 @@ class DBExport():
         self.subject_names = courses
 
 
-
     def db_write(self, current_data):
         self.db = sqlite3.connect("arbeitszeit.db")
         self.cursor = self.db.cursor()
@@ -78,8 +77,6 @@ class DBExport():
             {self.subject_names[5]} TEXT
         );
         """)
-
-
 
         #               Date        Total       General     ADS         LA          BKS         self.dbS         Propra
         #current_data = ("2026-05-10", "02:21:00", "00:03:00", "00:00:00", "00:00:00", "01:51:00", "00:00:00", "00:27:00")
